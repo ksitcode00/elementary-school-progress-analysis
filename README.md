@@ -15,8 +15,8 @@
 ## The 30-Second Story
 
 - **The Problem:** A new school director overseeing four K–5 schools (`1,401` students) needed a first-30-day briefing before meeting principals. Looking only at raw school averages or pass/fail rates would point leadership toward the wrong conclusions.
-- **The Biggest Twist:** **82%–83%** of students who started below Benchmark still missed Benchmark in spring—yet **90.5% (reading)** and **93.0% (math)** of them actually gained score points. Meanwhile, after jointly adjusting for fall starting scores, grade, school, and year, what looked like a large attendance association (**-2.7 pts**) shrank by **88–93%** to a modest within-year increment, and adjusted school differences against the reference school stayed within **±0.15 SD** with confidence intervals spanning zero.
-- **The Outcome:** Instead of blaming individual schools or relying only on chronic-absence lists (which would miss **77%** of identified struggling learners), I delivered a **3-step action plan** for **at least 618 identified students** (an observed lower bound, alongside `205` students with incomplete paired records in both subjects), a **[Live 5-View Dashboard](https://ksitcode00.github.io/elementary-school-progress-analysis/)**, and a **10-slide executive deck**.
+- **The Biggest Twist:** **82%–83%** of students who started below Benchmark still missed Benchmark in spring—yet **90.5% (reading)** and **93.0% (math)** of those persistently below-Benchmark students still gained score points. Meanwhile, after jointly adjusting for fall starting scores, grade, school, and year, what looked like a large attendance association (**-2.7 pts**) shrank by **88–93%** to a modest within-year increment, and adjusted school differences against the reference school stayed within **±0.15 SD** with confidence intervals spanning zero.
+- **The Outcome:** Instead of blaming individual schools or relying only on chronic-absence lists (which would miss **77%** of identified struggling learners), I delivered a **3-step action plan** for **at least 618 identified students** (an observed lower bound, alongside `205` additional students with incomplete two-subject pairing and no observed persistent-below pattern), a **[Live 5-View Dashboard](https://ksitcode00.github.io/elementary-school-progress-analysis/)**, and a **10-slide executive deck**.
 
 ![2025–26 fall-to-spring results: 90.5% of reading students and 93.0% of math students who were below Benchmark at both tests gained score points. Across both subjects, 618 of 1,401 enrolled students were below at both tests in at least one subject.](figures/elementary-school-progress-overview.png)
 
@@ -111,7 +111,7 @@ At the same time, I spotted a statistical trap in the 3-year dataset: **`1,211` 
 Across **`3,653` Reading pairs** (`1,780` students, residual `SD = 5.67` pts) and **`3,606` Math pairs** (`1,779` students, residual `SD = 5.76` pts), I fit two subject-specific regression models using **student-clustered standard errors**:
 - **Model 1 (Fair School Comparison):** Compares each school against **Cedar Ridge** (`school_id = 101`) after holding **fall starting score, grade level, and school year** constant.
 - **Model 2 (Within-Year Incremental Absence Association):** Adds **between-test absence** (per +5 percentage-point step) on the exact same students. Adding absence increased `R²` by less than **`0.001`** (`0.9314 → 0.9315` in Reading; `0.9363 → 0.9366` in Math, where baseline score and K–5 grade spread already drive `R² ≈ 0.93`).
-- I also checked residual plots, leverage points, curvature/interaction specification tests (`p > 0.76`), and sensitivity fits adding fixed EL, Economic Disadvantage, and SPED flags (where the Reading absence association remained stable at `-0.25` pts, `p = 0.002`).
+- I also checked residual plots, leverage points, joint curvature/interaction specification tests (`p > 0.76`), and sensitivity fits adding fixed EL, Economic Disadvantage, and SPED flags (where the within-year absence association remained stable at `-0.25` pts, `p = 0.002` in Reading and `-0.36` pts, `p < 0.001` in Math).
 
 #### Twist 1 — Adjusted school differences were small and uncertain
 Once students' fall starting scores, grades, and years were held constant, contrasts **relative to Cedar Ridge** shrank to **between `-0.32` and `+0.20` score points**—and every 95% confidence interval crossed zero (overall school-factor F-test `p = 0.200` in Reading, `0.748` in Math; all contrasts vs. Cedar Ridge `p ≥ 0.23`).
@@ -146,7 +146,7 @@ To quantify what I noticed in Step 3's transition chart, I fit a student-cluster
 In 2025–26, counting Reading and Math problems separately double-counts students who struggle in both. By rolling records up to **one row per enrolled student (`1,401` total)**:
 - **At least `618` students (`44.1%` observed lower bound)** were below Benchmark at both tests in *at least one* subject.
 - **`254` students** showed that persistent pattern in **both Reading and Math**.
-- **`76` students** had a persistent pattern in one subject and **incomplete testing** in the other—while **`205` additional students (`14.6%`)** lacked complete paired records in *both* subjects (so **281 total** had incomplete two-subject pairing, making testing follow-up visible rather than treating `44.1%` as a complete district prevalence).
+- **`76` students** had a persistent pattern in one subject and **incomplete testing** in the other—while **`205` additional students (`14.6%`)** had no observed persistent-below pattern and incomplete two-subject pairing (**68** missing paired tests in both subjects and **137** missing paired tests in one subject while not persistent-below in the other; **281 total** with incomplete two-subject pairing, making testing follow-up visible rather than treating `44.1%` as a complete district prevalence).
 
 ![Cross-subject overlap of persistent below-Benchmark needs](learning_results/subject_needs_overlap.png)
 
@@ -183,7 +183,7 @@ Everything above translates directly into three concrete actions for the Level D
 | **[Live Interactive Dashboard](https://ksitcode00.github.io/elementary-school-progress-analysis/)** ([source](dashboard/README.md)) | Self-contained 5-view HTML briefing tool deployed on GitHub Pages (`docs/index.html`)—filter schools, years, grades, and subjects alongside fixed three-year model results. |
 | **[Executed Notebook](notebooks/fairmont_school_analysis.ipynb)** & **[PDF Report](notebooks/fairmont_school_analysis.pdf)** | Complete Python workflow covering all 9-table QC checks, EDA, OLS/logistic modeling, diagnostics, sensitivity analyses, and 63 inline figures with outputs preserved. |
 | **[Executive PowerPoint Deck](briefing/KaWaiSit_Level_Director_Briefing.pptx)** | Ten-slide Level Director presentation with editable charts and speaker notes ready for principal meetings. |
-| **[Aggregate Outputs](learning_results/)** & **[Model Tables](model_results/)** | All 31 exported summary CSVs, regression coefficients, contrasts, diagnostics, and standalone charts. |
+| **[Aggregate Outputs](learning_results/)** & **[Model Tables](model_results/)** | All 33 exported summary CSVs, regression coefficients, contrasts, diagnostics, and standalone charts. |
 | **[Methodology](docs/methodology.md)** & **[AI Disclosure](docs/ai_disclosure.md)** | Exact sample definitions, statistical specifications, analytical ownership, and AI tool disclosure. |
 
 ---
