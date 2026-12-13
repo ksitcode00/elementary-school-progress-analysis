@@ -13,7 +13,7 @@ A new director responsible for four elementary schools needs to know whom the sc
 
 In 2025–26, **82.2% in reading and 83.1% in math** of students who started below Benchmark and had paired tests remained below in spring. Among the students below at both tests, **90.5% in reading and 93.0% in math** gained score points. I used these two measures to show progress alongside the need for continued support.
 
-**[Analysis notebook](notebooks/fairmont_school_analysis.ipynb)** · **[PowerPoint briefing](briefing/KaWaiSit_Level_Director_Briefing.pptx)** · **[Methodology](docs/methodology.md)** · **[Data availability](data/README.md)**
+**[Live Dashboard](https://ksitcode00.github.io/elementary-school-progress-analysis/)** · **[Analysis notebook](notebooks/fairmont_school_analysis.ipynb)** · **[Notebook PDF](notebooks/fairmont_school_analysis.pdf)** · **[PowerPoint briefing](briefing/KaWaiSit_Level_Director_Briefing.pptx)** · **[Methodology](docs/methodology.md)** · **[Data availability](data/README.md)**
 
 ![In 2025–26, 90.5% of reading students and 93.0% of math students who were below Benchmark at both tests gained score points. Across both subjects, 618 of 1,401 enrolled students were below at both tests in at least one subject.](figures/elementary-school-progress-overview.png)
 
@@ -39,10 +39,11 @@ Adjusted school contrasts were small and uncertain, with intervals spanning zero
 
 | Resource | Purpose |
 | --- | --- |
-| [Jupyter notebook](notebooks/fairmont_school_analysis.ipynb) | QC, EDA, model specifications, diagnostics, sensitivity checks and interpretation. Published with cell outputs cleared. |
+| [Jupyter notebook](notebooks/fairmont_school_analysis.ipynb) | QC, EDA, model specifications, diagnostics, sensitivity checks and interpretation, with rendered cell outputs preserved. |
+| [Notebook PDF report](notebooks/fairmont_school_analysis.pdf) | Printable PDF export of the full analysis notebook for offline reading. |
 | [Briefing](briefing/KaWaiSit_Level_Director_Briefing.pptx) | Ten presentation slides with editable charts and speaker notes. |
 | [Learning results](learning_results/) and [model results](model_results/) | Aggregate tables and figures from the completed analysis. |
-| [Dashboard source](dashboard/README.md) | Local HTML export and chart code, with fixture checks for aggregation and filtering. |
+| [Live interactive dashboard](https://ksitcode00.github.io/elementary-school-progress-analysis/) ([source](dashboard/README.md)) | Self-contained five-view HTML briefing dashboard published via GitHub Pages (`docs/index.html`), with fixture checks for aggregation and filtering. |
 | [Methodology](docs/methodology.md) and [AI disclosure](docs/ai_disclosure.md) | Analytical definitions, interpretation and my role. |
 
 ## Reproduce the Analysis
