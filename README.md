@@ -15,8 +15,8 @@
 ## The 30-Second Story
 
 - **The Problem:** A new school director overseeing four K–5 schools (`1,401` students) needed a first-30-day briefing before meeting principals. Looking only at raw school averages or pass/fail rates would point leadership toward the wrong conclusions.
-- **The Biggest Twist:** **82%–83%** of students who started below Benchmark still missed Benchmark in spring—yet **90.5% (reading)** and **93.0% (math)** of them actually gained score points. Meanwhile, what looked like a massive attendance penalty (**-2.7 pts**) and school performance gaps **shrank by 88–93%** or vanished once I accounted for where students started in the fall.
-- **The Outcome:** Instead of blaming individual schools or relying only on chronic-absence lists (which would miss **77%** of struggling learners), I delivered a **3-step action plan** for **618 identified students**, a **[Live 5-View Dashboard](https://ksitcode00.github.io/elementary-school-progress-analysis/)**, and a **10-slide executive deck**.
+- **The Biggest Twist:** **82%–83%** of students who started below Benchmark still missed Benchmark in spring—yet **90.5% (reading)** and **93.0% (math)** of them actually gained score points. Meanwhile, after jointly adjusting for fall starting scores, grade, school, and year, what looked like a large attendance association (**-2.7 pts**) shrank by **88–93%** to a modest within-year increment, and adjusted school differences against the reference school stayed within **±0.15 SD** with confidence intervals spanning zero.
+- **The Outcome:** Instead of blaming individual schools or relying only on chronic-absence lists (which would miss **77%** of identified struggling learners), I delivered a **3-step action plan** for **at least 618 identified students** (an observed lower bound, alongside `205` students with incomplete paired records in both subjects), a **[Live 5-View Dashboard](https://ksitcode00.github.io/elementary-school-progress-analysis/)**, and a **10-slide executive deck**.
 
 ![2025–26 fall-to-spring results: 90.5% of reading students and 93.0% of math students who were below Benchmark at both tests gained score points. Across both subjects, 618 of 1,401 enrolled students were below at both tests in at least one subject.](figures/elementary-school-progress-overview.png)
 
@@ -88,7 +88,7 @@ If a student finishes spring still "Below Benchmark," does that mean they stagna
 
 ![Comparing spring status with fall-to-spring score gains across schools](learning_results/learning_progress_and_status.png)
 
-*How to read this chart:* Left-to-right, students who remained below Benchmark (status) were still overwhelmingly moving upward in score points (growth). A director who only brings "82% failed to reach Benchmark" into a principal meeting misses real instructional momentum—and risks demoralizing teachers.
+*How to read this chart:* Left-to-right, students who remained below Benchmark (status) were still overwhelmingly moving upward in score points (growth). Because these scores sit on a vertical K–5 scale (without external growth targets, and alongside some regression to the mean after selecting fall-below cohorts), positive gains show students are *not* stagnating rather than proving growth is fast enough to close the gap—a far fairer starting point for principal conversations than "82% failed."
 
 Next, I broke down *how* students transitioned between fall starting tiers (`Well Below`, `Below`, `At/Above`) and spring tiers:
 
@@ -108,45 +108,45 @@ Looking at raw numbers alone, attendance looked like an overwhelming driver: eve
 At the same time, I spotted a statistical trap in the 3-year dataset: **`1,211` Reading students** and **`1,204` Math students** appeared in multiple school years. If I ran standard regression (`OLS`), the model would pretend two records from the same child were two completely independent children, artificially shrinking confidence intervals and overstating significance.
 
 #### How I modeled it (in plain English)
-Across **`3,653` Reading pairs** (`1,780` students, `R² = 0.931`) and **`3,606` Math pairs** (`1,779` students, `R² = 0.937`), I fit two subject-specific regression models using **student-clustered standard errors**:
-- **Model 1 (Fair School Comparison):** Compares schools after holding **fall starting score, grade level, and school year** constant.
-- **Model 2 (Independent Attendance Effect):** Adds **between-test absence** (per +5 percentage-point step) on the exact same students.
-- I also checked residual plots, leverage points, curvature, and sensitivity fits (controlling for EL, Economic Disadvantage, and SPED flags).
+Across **`3,653` Reading pairs** (`1,780` students, residual `SD = 5.67` pts) and **`3,606` Math pairs** (`1,779` students, residual `SD = 5.76` pts), I fit two subject-specific regression models using **student-clustered standard errors**:
+- **Model 1 (Fair School Comparison):** Compares each school against **Cedar Ridge** (`school_id = 101`) after holding **fall starting score, grade level, and school year** constant.
+- **Model 2 (Within-Year Incremental Absence Association):** Adds **between-test absence** (per +5 percentage-point step) on the exact same students. Adding absence increased `R²` by less than **`0.001`** (`0.9314 → 0.9315` in Reading; `0.9363 → 0.9366` in Math, where baseline score and K–5 grade spread already drive `R² ≈ 0.93`).
+- I also checked residual plots, leverage points, curvature/interaction specification tests (`p > 0.76`), and sensitivity fits adding fixed EL, Economic Disadvantage, and SPED flags (where the Reading absence association remained stable at `-0.25` pts, `p = 0.002`).
 
-#### Twist 1 — School performance gaps disappeared
-Once students' fall starting scores, grades, and years were held constant, the differences between Cedar Ridge and the other three schools shrank to **between `-0.32` and `+0.20` score points**—and every 95% confidence interval crossed zero (overall school-factor `p = 0.200` in Reading, `0.748` in Math; all pairwise `p ≥ 0.23`).
+#### Twist 1 — Adjusted school differences were small and uncertain
+Once students' fall starting scores, grades, and years were held constant, contrasts **relative to Cedar Ridge** shrank to **between `-0.32` and `+0.20` score points**—and every 95% confidence interval crossed zero (overall school-factor F-test `p = 0.200` in Reading, `0.748` in Math; all contrasts vs. Cedar Ridge `p ≥ 0.23`).
 
 ![Adjusted school score contrasts with 95% clustered confidence intervals](model_results/model1_school_contrasts.png)
 
-*Takeaway for the Director:* Raw spring percentages reflect *who arrived at each school in the fall*, not proven school effectiveness differences. Ranking principals on raw averages would be unfair and statistically unsupported.
+*Takeaway for the Director:* All 95% confidence intervals vs. Cedar Ridge lie between **`-0.86` and `+0.73` points**—roughly within **`±0.15 SD`** of the `~5.7`-point residual standard deviation. While non-significance does not prove schools are strictly identical, the intervals rule out large school-level performance gaps and show raw spring percentages mainly reflect *who arrived at each school in the fall*.
 
-#### Twist 2 — The apparent attendance penalty shrank by 88–93%
-When comparing students who started at the same fall score, grade, school, and year, the per-+5pp absence penalty dropped from **`-2.72` / `-2.74` raw points** down to **`-0.20` Reading points** (`95% CI: [-0.36, -0.04]`, `p = 0.016`) and **`-0.32` Math points** (`[-0.48, -0.15]`, `p < 0.001`).
+#### Twist 2 — The within-year attendance association shrank by 88–93%
+When comparing students after jointly adjusting for fall score, grade, school, and year, the per-+5pp between-test absence association dropped from **`-2.72` / `-2.74` raw points** down to **`-0.20` Reading points** (`95% CI: [-0.36, -0.04]`, `p = 0.016`) and **`-0.32` Math points** (`[-0.48, -0.15]`, `p < 0.001`).
 
 ![Raw vs adjusted association between 5 percentage points higher between-test absence and spring score](model_results/attendance_raw_vs_adjusted.png)
 
-*Why did it shrink so much?* Students who missed more school during the year often **already started further behind in the fall**. Between-test absence still has a real, statistically significant negative association—especially in Math—but **fixing attendance alone will not make up large academic gaps without direct instructional support**.
+*Why did it shrink so much?* Students who missed more school during the year often **already started further behind in the fall** (reflecting joint adjustment across baseline, grade, school, and year—and prior-year absences can already be baked into fall scores). Model 2 isolates the **within-year between-test incremental association**: current-year absence still shows a modest, statistically significant negative link—especially in Math—but **fixing attendance alone will not make up large academic gaps without direct instructional support**.
 
-> **Why this led to Step 5:** If neither school differences nor attendance alone explains who stays below Benchmark, **what actually drives persistent low performance—and how can a director turn this into a concrete, student-level action plan?**
+> **Why this led to Step 5:** If neither adjusted school contrasts nor within-year attendance alone explains who stays below Benchmark, **what separates students who clear the Benchmark bar within a year—and how can a director turn this into a concrete, student-level action plan?**
 
 ---
 
 ### Step 5 — Finding the Real Leverage: Starting Severity, Overlaps & Grade Handoffs
 
-#### 5A. Starting severity is the dominant predictor (`+26.2 pp` persistence gap)
+#### 5A. Starting tier separates one-year threshold-crossing risk (`+26.2 pp` gap)
 To quantify what I noticed in Step 3's transition chart, I fit a student-clustered logistic model across three years of fall-below records (`1,690` Reading pairs / `967` students; `1,637` Math pairs / `938` students) and standardized the risk across all 72 school-grade-year combinations:
 - **Fall *Below* Benchmark:** Adjusted probability of remaining below in spring was **`70.8%` (Reading)** and **`70.5%` (Math)**.
-- **Fall *Well Below* Benchmark:** Adjusted probability jumped to **`97.0%` (Reading)** and **`96.7%` (Math)**—a **`+26.2 percentage-point` gap** in both subjects (`p < 0.001`, Holm-adjusted).
+- **Fall *Well Below* Benchmark:** Adjusted probability jumped to **`97.0%` (Reading)** and **`96.7%` (Math)**—a **`+26.2 percentage-point` gap** (`95% CI: 22.9–29.5 pp` in Reading; `22.8–29.6 pp` in Math; Holm-adjusted log-odds `p < 0.001`).
 
 ![Adjusted probability of remaining below Benchmark by fall starting group](learning_results/adjusted_starting_group_probabilities.png)
 
-*Why this matters:* Grouping "Below" and "Well Below" together hides an almost-certain persistence risk (`~97%`) for the lowest starting tier.
+*Why this matters (and an important caveat):* This `+26.2 pp` gap measures **whether students cross a fixed pass/fail bar within one year**, not slower raw-point growth—*Well Below* students simply begin much further from the threshold. Grouping "Below" and "Well Below" together conceals an almost-certain (`~97%`) one-year persistence risk for the lowest starting tier.
 
-#### 5B. Stop double-counting: Deduplicating across subjects (`618` unique students)
+#### 5B. Stop double-counting: Deduplicating across subjects (at least `618` unique students)
 In 2025–26, counting Reading and Math problems separately double-counts students who struggle in both. By rolling records up to **one row per enrolled student (`1,401` total)**:
-- **`618` students (`44.1%`)** were below Benchmark at both tests in *at least one* subject.
+- **At least `618` students (`44.1%` observed lower bound)** were below Benchmark at both tests in *at least one* subject.
 - **`254` students** showed that persistent pattern in **both Reading and Math**.
-- **`76` students** had a persistent pattern in one subject and **incomplete testing** in the other (making missing test follow-up visible rather than silently dropping them).
+- **`76` students** had a persistent pattern in one subject and **incomplete testing** in the other—while **`205` additional students (`14.6%`)** lacked complete paired records in *both* subjects (so **281 total** had incomplete two-subject pairing, making testing follow-up visible rather than treating `44.1%` as a complete district prevalence).
 
 ![Cross-subject overlap of persistent below-Benchmark needs](learning_results/subject_needs_overlap.png)
 
